@@ -1,0 +1,314 @@
+/* ============================================================
+   Parleo Design System — colors & type
+   Import in any prototype:
+     <link rel="stylesheet" href="colors_and_type.css">
+   ============================================================ */
+
+/* Local Inter Tight (variable + fixed weights) — replaces the Google Fonts CDN. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/InterTight-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/InterTight-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/InterTight-Italic-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/InterTight-Italic-VariableFont_wght.ttf') format('truetype');
+}
+
+/* Instrument Serif (display) and JetBrains Mono (code) remain on Google Fonts —
+   no brand font files were provided for these. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- Core palette ---------- */
+  --canvas:           #F2F0EF;   /* page background */
+  --canvas-soft:      #EAE8E5;   /* grouped surface */
+  --surface:          #FFFFFF;   /* card / panel */
+  --ink:              #1E1E2E;   /* dark surfaces, primary CTA */
+  --ink-2:            #2A2A3D;
+  --text:             #464555;   /* body text */
+  --text-muted:       #6F6D7A;   /* gray-violet muted */
+  --text-faint:       #9A98A4;
+  --border:           #E2DED8;   /* warm gray border */
+  --border-strong:    #CFCAC2;
+  --grid-line:        rgba(70,69,85,0.045); /* subtle blueprint grid */
+
+  /* ---------- Signal / accent ---------- */
+  --blue:             #0166FF;   /* the precision signal */
+  --blue-tint:        #E8F0FF;   /* selection halo / chip bg */
+  --blue-tint-2:      #DCE8FF;
+  --blue-ink:         #0149B8;
+
+  /* ---------- Status (commerce semantics) ----------
+     A more design-forward interpretation: tuned in OKLCH so the three
+     hues share luminance + chroma and read as a coherent set, with
+     low-chroma tinted backgrounds that don't shout.            */
+  --visible:          #14A86B;   /* visible / qualified / savings — emerald, not playground green */
+  --visible-bg:       #E5F4ED;
+  --visible-ink:      #0E6B45;
+  --partial:          #C99A2E;   /* partial / stale — burnished amber, less safety-cone */
+  --partial-bg:       #F4ECDA;
+  --partial-ink:      #7A5C18;
+  --invisible:        #C44530;   /* invisible / leakage — restrained terracotta */
+  --invisible-bg:     #F3E0DA;
+  --invisible-ink:    #7A2A1A;
+
+  /* ---------- Type ---------- */
+  --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- Radii / shadow / spacing ---------- */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  --shadow-card: 0 1px 0 rgba(20,20,40,0.04), 0 1px 2px rgba(20,20,40,0.04);
+  --shadow-pop:  0 8px 24px -8px rgba(20,20,40,0.18), 0 2px 6px rgba(20,20,40,0.06);
+  --shadow-window: 0 24px 60px -16px rgba(20,20,40,0.18), 0 4px 14px rgba(20,20,40,0.06);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+  --space-9: 56px; --space-10: 80px;
+}
+
+/* ============================================================
+   Semantic typography roles
+   Use directly: <h1 class="display"> ; <p class="body">
+   Or apply via CSS: h1 { ... } picks these up by default.
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  color: var(--text);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display, h1.display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: clamp(48px, 5.6vw, 84px);
+  line-height: 1.02;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.display-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  font-size: clamp(56px, 6vw, 96px);
+  line-height: 1.0;
+  color: var(--ink);
+}
+
+h1, .h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h2, .h2 {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h3, .h3 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+h4, .h4 {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+p, .body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.body-lg {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.body-sm {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrow-blue {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.metric-xl {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-lg {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  font-feature-settings: "ss02", "calt", "liga";
+}
+
+/* ============================================================
+   Background motif: the faint "blueprint grid" you see across
+   the Parleo site. Apply with class="bg-grid".
+   ============================================================ */
+
+.bg-grid {
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: -1px -1px;
+}
+
+/* ============================================================
+   Status chips / dots
+   ============================================================ */
+.dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+.dot-blue     { background: var(--blue); }
+.dot-visible  { background: var(--visible); }
+.dot-partial  { background: var(--partial); }
+.dot-invisible{ background: var(--invisible); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.chip-blue   { background: var(--blue-tint);    color: var(--blue-ink); border-color: transparent; }
+.chip-visible{ background: var(--visible-bg);   color: var(--visible-ink); border-color: transparent; }
+.chip-partial{ background: var(--partial-bg);   color: var(--partial-ink); border-color: transparent; }
+.chip-invisible{ background: var(--invisible-bg); color: var(--invisible-ink); border-color: transparent; }
+.chip-dark   { background: var(--ink); color: #F4F2EF; border-color: transparent; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-weight: 500; font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, color .12s ease, border-color .12s ease;
+}
+.btn-primary { background: var(--ink); color: #F4F2EF; }
+.btn-primary:hover { background: #2A2A3D; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--border-strong); }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-ghost:hover { color: var(--ink); }
+
+/* ============================================================
+   Card (Parleo's white-ink card with hairline border)
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.card-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-window);
+}
+
+/* ============================================================
+   The "selected / parleo-enhanced" highlight: a card with a
+   blue 1px ring and very subtle blue-tinted top.
+   ============================================================ */
+.card-selected {
+  background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 60%);
+  border: 1px solid var(--blue);
+  border-radius: var(--r-xl);
+  box-shadow: 0 0 0 4px rgba(1,102,255,0.08), var(--shadow-card);
+}

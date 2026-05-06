@@ -1,0 +1,7 @@
+# Netlify config — static hosting, no build step.
+# This site uses Babel-in-browser to transpile the JSX files at load time,
+# so Netlify just needs to serve the files as-is from the repo root.
+
+[build]
+  publish = "."
+  command = ""

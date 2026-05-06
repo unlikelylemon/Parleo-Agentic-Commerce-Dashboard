@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Parleo · Agent Commerce Score — Sephora (v3)</title>
+<meta name="viewport" content="width=1440"/>
+<link rel="stylesheet" href="colors_and_type.css"/>
+<template id="__bundler_thumbnail" data-bg-color="#F4F2EF">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F4F2EF"/>
+    <circle cx="600" cy="380" r="180" fill="none" stroke="#ECEAE5" stroke-width="22"/>
+    <circle cx="600" cy="380" r="180" fill="none" stroke="#B8860B" stroke-width="22"
+            stroke-linecap="round" stroke-dasharray="610 1131" transform="rotate(-90 600 380)"/>
+    <text x="600" y="395" text-anchor="middle" fill="#141428"
+          font-family="Inter, sans-serif" font-size="148" font-weight="700" letter-spacing="-6">54</text>
+    <text x="600" y="455" text-anchor="middle" fill="#6F6D7A"
+          font-family="Inter, sans-serif" font-size="22" letter-spacing="6">AGENT COMMERCE SCORE</text>
+  </svg>
+</template>
+<style>
+  :root {
+    /* Parleo brand tokens — match colors_and_type.css */
+    --bg: #FFFFFF;
+    --canvas: #FFFFFF;
+    --canvas-soft: #F5F6F8;
+    --surface: #FFFFFF;
+    --ink: #1E1E2E;
+    --ink-2: #2A2A3D;
+    --text: #464555;
+    --text-muted: #6F6D7A;
+    --text-faint: #9A98A4;
+    --border: #E4E6EB;
+    --border-strong: #CDD0D8;
+
+    /* Brand accent — Parleo blue */
+    --accent: #0166FF;
+    --accent-ink: #0149B8;
+    --accent-tint: #E8F0FF;
+    --accent-soft: #F4F8FF;
+
+    /* Status — tuned to match design system */
+    --visible:    #14A86B;
+    --visible-ink:#0E6B45;
+    --visible-bg: #E5F4ED;
+    --partial:    #C99A2E;
+    --partial-ink:#7A5C18;
+    --partial-bg: #F4ECDA;
+    --invisible:    #C44530;
+    --invisible-ink:#7A2A1A;
+    --invisible-bg: #F3E0DA;
+
+    /* Semantic */
+    --score-low:  var(--invisible);
+    --score-mid:  var(--partial);
+    --score-high: var(--visible);
+
+    /* Charts */
+    --chart-1: #0166FF;
+    --chart-2: #6F6D7A;
+    --chart-3: #1E1E2E;
+    --chart-4: #B8B5AE;
+
+    --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-display: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono','Berkeley Mono',ui-monospace,monospace;
+    --shadow-sm: 0 1px 0 rgba(11,18,32,0.04);
+    --shadow-card: 0 0 0 1px rgba(11,18,32,0.04), 0 1px 2px rgba(11,18,32,0.04);
+    --shadow-elev: 0 0 0 1px rgba(11,18,32,0.06), 0 4px 16px rgba(11,18,32,0.06), 0 1px 2px rgba(11,18,32,0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+  a { color: inherit; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-track { background: transparent; }
+  .boot { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">Loading Agent Commerce Score…</div></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="primitives-v2.jsx"></script>
+<script type="text/babel" src="shell-v2.jsx"></script>
+<script type="text/babel" src="page-overview-v2.jsx"></script>
+<script type="text/babel" src="page-overview-v3.jsx"></script>
+<script type="text/babel" src="pages-v2-a.jsx"></script>
+<script type="text/babel" src="pages-v2-b.jsx"></script>
+<script type="text/babel" src="page-scenarios-recs-v3.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  const [page, setPage] = React.useState('overview');
+  const [mode, setMode] = React.useState('observed');
+
+  const pages = {
+    overview:    window.OverviewV3,
+    readiness:   window.ReadinessV2,
+    deal:        window.DealPerformanceV2,
+    competitive: window.CompetitiveIntelV2,
+    soa:         window.ShareOfAlgorithmV2,
+    scenario:    window.ScenarioModelingV3 || window.ScenarioModelingV2,
+    recs:        window.RecommendationsV3 || window.RecommendationsV2,
+    connections: window.ConnectionsV2,
+  };
+  const Page = pages[page] || window.OverviewV3;
+  if (!Page || !window.AppShellV2) {
+    return <div style={{ padding: 40, fontFamily:'monospace', color:'#c2410c' }}>
+      Bundle not loaded. Available globals: {Object.keys(window).filter(k => /V2$|^DATA$/.test(k)).join(', ')}
+    </div>;
+  }
+  return (
+    <window.AppShellV2 page={page} setPage={setPage} mode={mode} setMode={setMode}>
+      <Page mode={mode} onModeChange={setMode}/>
+    </window.AppShellV2>
+  );
+}
+
+class Boundary extends React.Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  componentDidCatch(err, info) { console.error('Render error:', err, info); }
+  render() {
+    if (this.state.err) {
+      return <div style={{ padding:40, fontFamily:'ui-monospace, monospace', color:'#9A330A', background:'#FBEBE0', whiteSpace:'pre-wrap', lineHeight:1.5 }}>
+        {'Render error:\n\n' + (this.state.err.message || String(this.state.err)) + '\n\n' + (this.state.err.stack || '').split('\n').slice(0, 12).join('\n')}
+      </div>;
+    }
+    return this.props.children;
+  }
+}
+
+// Wait until all the babel scripts have registered their globals
+function boot() {
+  if (!window.DATA || !window.AppShellV2 || !window.OverviewV3 || !window.ReadinessV2 || !window.DealPerformanceV2 || !window.CompetitiveIntelV2 || !window.ShareOfAlgorithmV2 || !window.ScenarioModelingV2 || !window.RecommendationsV2 || !window.ConnectionsV2) {
+    return setTimeout(boot, 50);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <Boundary><App/></Boundary>
+  );
+}
+boot();
+</script>
+</body>
+</html>
